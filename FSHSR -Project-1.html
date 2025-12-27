@@ -1,0 +1,568 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farmers++</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+/* ================= COLORFUL BACKGROUND FLOW ================= */
+body{
+ margin:0;
+ font-family:Poppins;
+ animation:bgFlow 15s infinite alternate;
+ overflow-x:hidden;
+ transition: background 2s;
+}
+
+@keyframes bgFlow{
+ 0%{background:#ff9a9e;}
+ 25%{background:#fad0c4;}
+ 50%{background:#a1c4fd;}
+ 75%{background:#c2e9fb;}
+ 100%{background:#d4fc79;}
+}
+
+/* ================= FLOATING HEARTS (PAGE) ================= */
+.hearts-bg{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:-1;
+ overflow:hidden;
+}
+
+.heart{
+ position:absolute;
+ bottom:-60px;
+ font-size:24px;
+ animation:floatUp linear infinite;
+ opacity:.8;
+}
+
+@keyframes floatUp{
+ from{transform:translateY(0) scale(.8);}
+ to{transform:translateY(-120vh) scale(1.6);opacity:0;}
+}
+
+/* ================= SIDEBAR ================= */
+.sidebar{
+ position:fixed;
+ left:0;top:0;
+ width:230px;
+ height:100vh;
+ background:#fff;
+ box-shadow:4px 0 15px #0001;
+}
+.sidebar h4{
+ text-align:center;
+ margin:20px;
+ color:#2e8b57;
+}
+.sidebar a{
+ display:flex;
+ gap:10px;
+ padding:14px 20px;
+ color:#333;
+ text-decoration:none;
+ cursor:pointer;
+}
+.sidebar a:hover{
+ background:#2e8b57;
+ color:#fff;
+ border-radius:10px;
+ margin:0 10px;
+}
+
+/* ================= MAIN ================= */
+.main{
+ margin-left:230px;
+ padding:20px;
+}
+
+/* ================= HEADER ================= */
+.header{
+ background:linear-gradient(135deg,#2e8b57,#66cdaa);
+ color:#fff;
+ padding:25px;
+ border-radius:15px;
+ transition: background 1.5s;
+}
+
+/* ================= BUTTONS WITH HEARTS ================= */
+.btn-heart{
+ position:relative;
+ overflow:hidden;
+ border:none;
+ padding:10px 20px;
+ border-radius:25px;
+ color:#fff;
+ font-weight:600;
+}
+
+.login-btn{background:#4caf50;}
+.logout-btn{background:#ff4d4d;display:none}
+
+.btn-heart span{
+ position:absolute;
+ bottom:-10px;
+ animation:btnHearts 2.5s infinite ease-in-out;
+ opacity:0;
+}
+
+@keyframes btnHearts{
+ 0%{transform:translateY(0) scale(.5);opacity:0;}
+ 50%{opacity:1;}
+ 100%{transform:translateY(-40px) scale(1.2);opacity:0;}
+}
+
+/* ================= BANNER SLIDER ================= */
+.banner-img{
+ height:300px;
+ width:100%;
+ object-fit:cover;
+ border-radius:20px;
+}
+
+/* ================= CARDS ================= */
+.cardx{
+ background:#fff;
+ padding:15px;
+ border-radius:15px;
+ transition:.3s;
+}
+.cardx:hover{transform:scale(1.05);}
+
+/* ================= FOOTER ================= */
+footer{
+ margin-top:40px;
+ background:#2e8b57;
+ color:#fff;
+ text-align:center;
+ padding:15px;
+ border-radius:15px;
+}
+/* ===== DARK MODE ===== */
+.dark{
+ background:#020d08 !important;
+ color:#eaffea;
+ animation:none;
+}
+
+/* Neon hearts in dark mode */
+.dark .heart{
+ filter:drop-shadow(0 0 8px currentColor);
+ opacity:1;
+}
+
+/* ===== NEON BUTTON GLOW ===== */
+.btn-heart:hover{
+ box-shadow:
+ 0 0 10px #7CFFB2,
+ 0 0 20px #7CFFB2,
+ 0 0 40px #2ecc71;
+ transform:scale(1.08);
+}
+
+/* Sidebar glow */
+.sidebar a:hover{
+ box-shadow:0 0 15px #2ecc71;
+}
+
+/* ===== HEART COLOR SHIFT ===== */
+@keyframes colorShift{
+ 0%{color:#2ecc71}
+ 25%{color:#f1c40f}
+ 50%{color:#ff69b4}
+ 75%{color:#3498db}
+ 100%{color:#2ecc71}
+}
+.heart{
+ animation-name:floatUp,colorShift;
+ animation-duration:15s,6s;
+ animation-iteration-count:infinite,infinite;
+}
+
+/* ========== MOBILE RESPONSIVE SIDEBAR ========== */
+.hamburger{
+ display:none;
+ position:fixed;
+ top:20px;
+ left:20px;
+ font-size:26px;
+ background:#2e8b57;
+ color:#fff;
+ padding:8px 14px;
+ border-radius:10px;
+ cursor:pointer;
+ z-index:1001;
+}
+
+@media(max-width:768px){
+ .sidebar{
+  transform:translateX(-100%);
+  transition:.4s;
+  z-index:1000;
+ }
+ .sidebar.active{
+  transform:translateX(0);
+ }
+ .main{
+  margin-left:0;
+  padding-top:70px;
+ }
+ .hamburger{
+  display:block;
+ }
+}
+#login_group{
+  display: flex;
+  
+}
+</style>
+</head>
+
+<body>
+<div class="hamburger" onclick="toggleMenu()">☰</div>
+
+<!-- 🌈 COLORFUL HEART BACKGROUND -->
+<div class="hearts-bg">
+ <span class="heart" style="left:5%;color:#2ecc71;animation-duration:12s">💚</span>
+ <span class="heart" style="left:15%;color:#ff69b4;animation-duration:15s">💖</span>
+ <span class="heart" style="left:30%;color:#f1c40f;animation-duration:14s">💛</span>
+ <span class="heart" style="left:45%;color:#1abc9c;animation-duration:18s">💚</span>
+ <span class="heart" style="left:60%;color:#9b59b6;animation-duration:16s">💜</span>
+ <span class="heart" style="left:75%;color:#3498db;animation-duration:19s">💙</span>
+ <span class="heart" style="left:90%;color:#e74c3c;animation-duration:13s">❤️</span>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+ <h4>🌱 Farmers++</h4>
+ <a onclick="openPage('dashboard');closeMenu()">🏠 Dashboard</a>
+ <a onclick="openPage('crops');closeMenu()">🌾 Crops</a>
+ <a onclick="openPage('products');closeMenu()">📦 Products</a>
+ <a onclick="openPage('weather');closeMenu()">☁️ Weather</a>
+ <a onclick="openPage('market');closeMenu()">📈 Market</a>
+ <a onclick="openPage('settings');closeMenu()">⚙️ Settings</a>
+</div>
+
+<div class="main">
+
+<!-- HEADER + BUTTONS -->
+<div class="d-flex justify-content-between align-items-center mb-3">
+ <div class="header w-100 me-3">
+  <h2 id="welcomeText">Welcome Guest</h2>
+  <p>Smart farming with technology</p>
+ </div>
+ <div id="login_group">
+  <button class="btn-heart login-btn" data-bs-toggle="modal" data-bs-target="#authModal">
+   👤 Login
+   <span>💖</span><span style="left:60%">💚</span>
+  </button>
+  <button class="btn-heart btn-success ms-2" onclick="toggleDark()">
+ 🌙 Dark Mode
+ <span>💚</span><span style="left:55%">💙</span>
+</button>
+
+  <button class="btn-heart logout-btn" onclick="logout()">
+   Logout
+   <span>❤️</span><span style="left:50%">💛</span>
+  </button>
+ </div>
+</div>
+<style>
+  .imgx{  
+    height: 200px;
+    width: 400px; 
+    position: relative;
+    background-color: #020d08;
+    padding: 0;
+  }
+  .imgx img{
+    position: absolute;
+    inset: 0;
+  }
+</style>
+
+<div id="whole-contnet">
+
+    <!-- BANNER SLIDER -->
+    <div id="bannerCarousel" class="carousel slide mb-4" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="https://images.unsplash.com/photo-1598515214211-89d3c73ae83b" class="d-block w-100 banner-img">
+        </div>
+        <div class="carousel-item">
+          <img src="https://t3.ftcdn.net/jpg/08/44/24/98/360_F_844249898_PT9R9vgtG4IOrvc7OY73E6BnGgsRhjGc.jpg" class="d-block w-100 banner-img">
+        </div>
+        <div class="carousel-item">
+          <img src="https://theunitedindian.com/images/agriculture-16-10-24-E-hero.jpg" class="d-block w-100 banner-img">
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#bannerCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#bannerCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+    
+    
+    <!-- DYNAMIC PAGE CONTENT -->
+    <div id="pageContent"></div>
+    
+    <!-- 9 IMAGE GRID GALLERY -->
+    <h3 class="mb-3">🌾 Farm Gallery</h3>
+    <div class="row g-3 mb-4" id="demo">
+      <div class=" col-md-4">
+        <img src="https://t4.ftcdn.net/jpg/03/57/54/77/360_F_357547735_aTZvm1ec8Uzgsd1aTukmFiOw4iXX2aKS.jpg" class="img-fluid rounded cardx">
+      </div>
+      <div class="col-md-4"><img src="https://media.istockphoto.com/id/503646746/photo/farmer-spreading-fertilizer-in-the-field-wheat.jpg?s=612x612&w=0&k=20&c=Lgxsjbz0jaYyQrvfzhyAsW2zELtshRP4AtLzkpmcLiE=" class="img-fluid rounded cardx"></div>
+      <div class="col-md-4"><img src="https://img.freepik.com/free-photo/truck-working-field-sunny-day_23-2151976947.jpg?semt=ais_hybrid&w=740&q=80" class="img-fluid rounded cardx"></div>
+      <div class="col-md-4"><img src="https://www.shutterstock.com/image-photo/indian-two-lady-farmers-working-600nw-1910430616.jpg" class="img-fluid rounded cardx"></div>
+      <div class="col-md-4"><img src="https://media.istockphoto.com/id/531302795/photo/village-workers.jpg?s=612x612&w=0&k=20&c=_B5_XxA8R-JwqSYUPWqWouDKvrcJKOkyGwlcY8NLfCQ=" class="img-fluid rounded cardx"></div>
+      <div class="col-md-4"><img src="https://t3.ftcdn.net/jpg/08/44/24/98/360_F_844249898_PT9R9vgtG4IOrvc7OY73E6BnGgsRhjGc.jpg" class="img-fluid rounded cardx"></div>
+      <div class="col-md-4"><img src="https://thumbs.dreamstime.com/b/worry-indian-farmer-standing-hand-folded-his-healthy-wheat-field-174017946.jpg" class="img-fluid rounded cardx"></div>
+      <div class="col-md-4"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdNNoguxV754QfzJqpTX1EDBpS576TIykHig&s" class="img-fluid rounded cardx"></div>
+      <div class="col-md-4"><img src="https://theunitedindian.com/images/agriculture-16-10-24-E-hero.jpg" class="img-fluid rounded cardx"></div>
+    </div>
+    
+    <footer>
+     © AGRICULTURE – 2025 🌾
+    </footer>
+</div>
+
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal fade" id="authModal">
+ <div class="modal-dialog">
+  <div class="modal-content">
+   <div class="modal-header">
+    <h5>Signin / Signup</h5>
+    <button class="btn-close" data-bs-dismiss="modal"></button>
+   </div>
+   <div class="modal-body">
+ <input id="email" class="form-control mb-2" placeholder="Email">
+ <input id="pass" type="password" class="form-control mb-2" placeholder="Password">
+
+ <select id="role" class="form-control mb-2">
+  <option value="">Select Role</option>
+  <option value="farmer">Farmer</option>
+  <option value="buyer">Buyer</option>
+ </select>
+
+ <button class="btn btn-success w-100 mt-2" onclick="signup()">Sign Up</button>
+ <button class="btn btn-primary w-100 mt-2" onclick="signin()">Sign In</button>
+</div>
+  </div>
+ </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ================= LOGIN/SIGNUP =================
+function signup(){
+ let u = {
+  email: document.getElementById("email").value,
+  pass: document.getElementById("pass").value,
+  role: document.getElementById("role").value
+ };
+ if(!u.email || !u.pass || !u.role){
+  alert("Please fill all fields");
+  return;
+ }
+ localStorage.setItem("user", JSON.stringify(u));
+ alert("Account Created! Now Sign In");
+} 
+const gallery = document.getElementById("demo");
+
+gallery.addEventListener("click", function (e) {
+  // check if clicked element is IMAGE
+  if (e.target.tagName === "IMG") {
+    const imgUrl = e.target.src;
+
+    const content = `
+      <h2 class="mb-3">🌾 Product Details</h2>
+
+      <div class="row">
+        <div class="col-md-6">
+          <img src="${imgUrl}" class="img-fluid rounded cardx">
+        </div>
+
+        <div class="col-md-6">
+          <h4>Organic Farm Product</h4>
+          <p>
+            This product is directly sourced from farmers.
+            It is fresh, organic, and grown using sustainable methods.
+          </p>
+
+          <ul>
+            <li>Quality: Premium</li>
+            <li>Availability: In Stock</li>
+            <li>Price: ₹250 / kg</li>
+          </ul>
+
+          <button class="btn btn-success mt-2">Buy Now</button>
+          <button class="btn btn-outline-secondary mt-2 ms-2" onclick="goBack()">⬅ Back</button>
+        </div>
+      </div>
+    `;
+
+    document.getElementById("whole-contnet").innerHTML = content;
+  }
+});
+
+// Back button
+function goBack() {
+  location.reload(); // simple way to return
+} 
+
+
+function signin(){
+ const u = JSON.parse(localStorage.getItem("user"));
+ let emailVal = document.getElementById("email").value;
+ let passVal = document.getElementById("pass").value;
+
+ if(u && u.email===emailVal && u.pass===passVal){
+  localStorage.setItem("loggedIn","true");
+  localStorage.setItem("activeUser",u.email);
+  localStorage.setItem("userRole",u.role);
+  updateWelcome();
+  document.querySelector(".login-btn").style.display="none";
+  document.querySelector(".logout-btn").style.display="inline-block";
+  alert("Login Successful!");
+ } else{
+  alert("Invalid login");
+ }
+}
+
+function logout(){
+ localStorage.removeItem("loggedIn");
+ localStorage.removeItem("activeUser");
+ localStorage.removeItem("userRole");
+ document.getElementById("welcomeText").innerText="Welcome Guest";
+ document.querySelector(".login-btn").style.display="inline-block";
+ document.querySelector(".logout-btn").style.display="none";
+}
+
+// ================= WELCOME UPDATE =================
+function updateWelcome(){
+ let name = localStorage.getItem("activeUser");
+ document.getElementById("welcomeText").innerText = "Welcome " + name;
+ document.querySelector(".login-btn").style.display="none";
+ document.querySelector(".logout-btn").style.display="inline-block";
+}
+
+// ================= PAGE LOAD =================
+window.onload = function(){
+ if(localStorage.getItem("loggedIn")){
+  updateWelcome();
+ }
+}
+
+// ================= SIDEBAR =================
+function toggleMenu(){ document.querySelector(".sidebar").classList.toggle("active"); }
+function closeMenu(){ document.querySelector(".sidebar").classList.remove("active"); }
+function toggleDark(){ document.body.classList.toggle("dark"); 
+    document.getElementById('sidebar').classList.toggle('dark')
+}
+
+// ================= PAGES =================
+function openPage(page){ 
+ const c = document.getElementById("pageContent");
+ let content = "";
+
+ switch(page){
+   case "dashboard":
+     content = `
+       <h2>Dashboard</h2>
+       <p>Welcome to your farming dashboard. Track crops, market prices, and activities here.</p>
+       <div class="row g-3 mt-2">
+         <div class="col-md-4 cardx p-3">Total Crops: 20</div>
+         <div class="col-md-4 cardx p-3">Active Orders: 5</div>
+         <div class="col-md-4 cardx p-3">Weather Status: Sunny</div>
+       </div>
+     `;
+     break;
+   case "crops":
+     content = `
+       <h2>Crops</h2>
+       <p>Manage your crops here.</p>
+       <ul>
+         <li>Wheat - 50 kg</li>
+         <li>Corn - 30 kg</li>
+         <li>Rice - 40 kg</li>
+       </ul>
+     `;
+     break;
+   case "products":
+     content = `
+       <h2>Products</h2>
+       <p>Check your farm products and add new items.</p>
+       <div class="row g-3 mt-2">
+         <div class="col-md-4 cardx p-3">
+           <h5>Organic Honey</h5>
+           <p>Price: ₹300/kg</p>
+         </div>
+         <div class="col-md-4 cardx p-3">
+           <h5>Fresh Eggs</h5>
+           <p>Price: ₹5/egg</p>
+         </div>
+         <div class="col-md-4 cardx p-3">
+           <h5>Vegetables</h5>
+           <p>Mixed greens</p>
+         </div>
+       </div>
+     `;
+     break;
+   case "weather":
+     content = `
+       <h2>Weather</h2>
+       <p>Check the weather updates for your farm.</p>
+       <p>Temperature: 32°C</p>
+       <p>Humidity: 60%</p>
+       <p>Forecast: Clear Sky</p>
+     `;
+     break;
+   case "market":
+     content = `
+       <h2>Market</h2>
+       <p>View current market prices.</p>
+       <table class="table table-striped mt-2">
+         <thead><tr><th>Product</th><th>Price</th></tr></thead>
+         <tbody>
+           <tr><td>Wheat</td><td>₹25/kg</td></tr>
+           <tr><td>Rice</td><td>₹40/kg</td></tr>
+           <tr><td>Corn</td><td>₹30/kg</td></tr>
+         </tbody>
+       </table>
+     `;
+     break;
+   case "settings":
+     content = `
+       <h2>Settings</h2>
+       <p>Update your profile and account settings here.</p>
+       <button class="btn btn-success mt-2">Update Profile</button>
+       <button class="btn btn-danger mt-2 ms-2" onclick="logout()">Logout</button>
+     `;
+     break;
+   default:
+     content = `<p>Page not found</p>`;
+ }
+
+ c.innerHTML = content;
+}
+
+// ================= BANNER CAROUSEL AUTO =================
+var myCarousel = document.querySelector('#bannerCarousel');
+var carousel = new bootstrap.Carousel(myCarousel, {
+  interval: 3000,
+  ride: 'carousel'
+});
+</script>
+</body>
+</html>
