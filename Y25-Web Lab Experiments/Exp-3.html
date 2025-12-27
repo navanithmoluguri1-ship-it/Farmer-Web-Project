@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Event Registration</title>
+
+  <style>
+body {
+  font-family: 'Segoe UI', sans-serif;
+
+  /* ⭐ Unique HD Background Image */
+  background-image: url("Exp -3 SPORTS-REGISTRATION-banner-image.png");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+
+  margin: 0;
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  font-size: 15px;
+}
+
+/* ⭐ Glass Effect Form */
+.form-container {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(15px);
+  padding: 2rem;
+  border-radius: 20px;
+  max-width: 600px;
+  width: 100%;
+  box-shadow: 0 4px 25px rgba(0,0,0,0.25);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: #010101;
+  text-shadow: 0 0 8px rgba(0,0,0,0.4);
+}
+
+/* Form layout using CSS Grid */
+.registration-form {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border: none;
+  padding: 0;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+input[type="text"],
+input[type="email"],
+select {
+  width: 100%;
+  padding: 0.6rem;
+  border: 2px solid #00eaff;
+  border-radius: 8px;
+  font-size: 18px;
+
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(5px);
+  transition: 0.3s;
+}
+
+/* Glow Focus Effect */
+input:focus,
+select:focus {
+  border-color: #00d4ff;
+  box-shadow: 0 0 8px #00d4ff;
+  outline: none;
+}
+
+button {
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  background-color: #00c4ff;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #0099cc;
+  transform: scale(1.05);
+}
+
+/* Required star color */
+label::after {
+  content: "*";
+  color: #ffea00;
+  margin-left: 4px;
+}
+
+fieldset legend {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  color: #fff;
+  text-shadow: 0 0 5px #000;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .form-actions {
+    flex-direction: column;
+  }
+  button {
+    width: 100%;
+  }
+}
+  </style>
+</head>
+
+<body>
+  <div class="form-container">
+    <h1>Community Event Registration</h1>
+
+    <form class="registration-form">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" required />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" required />
+      </div>
+
+      <div class="form-group">
+        <label for="event">Select Event</label>
+        <select id="event">
+          <option value="">--Choose an event--</option>
+          <option value="Cricket">Cricket</option>
+          <option value="kabadi">kabadi</option>
+          <option value="Football">Football</option>
+          <option value="Volleyball">Volleyball</option>
+        </select>
+      </div>
+
+      <fieldset class="form-group checkbox-group">
+        <legend>Preferences</legend>
+        <label><input type="checkbox" /> Receive updates</label>
+        <label><input type="checkbox" /> Interested in volunteering</label>
+      </fieldset>
+
+      <div class="form-actions">
+        <button type="submit">Register</button>
+        <button type="reset">Clear</button>
+      </div>
+    </form>
+  </div>
+
+</body>
+</html>

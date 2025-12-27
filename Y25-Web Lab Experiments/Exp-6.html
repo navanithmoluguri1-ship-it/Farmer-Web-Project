@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dynamic Greeting</title>
+
+<!-- GOOGLE FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #89f7fe, #66a6ff, #fbc2eb, #a18cd1,pink,orange,yellow,green);
+        background-size: 400% 400%;
+        animation: gradientAnim 15s ease infinite;
+        color: #df0e0e;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-size: 16px;
+    }
+
+    @keyframes gradientAnim {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .container {
+        width: 420px;
+        background: rgba(255, 255, 255, 0.15);
+        padding: 30px;
+        border-radius: 25px;
+        text-align: center;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        backdrop-filter: blur(15px);
+        transition: 0.5s ease;
+    }
+
+    h2 {
+        font-weight: 700;
+        margin-bottom: 20px;
+        text-shadow: 0 0 10px #fffdfd;
+        font-size: 30px;
+    }
+
+    input, select {
+        width: 90%;
+        padding: 14px;
+        margin-top: 12px;
+        border-radius: 12px;
+        border: none;
+        outline: none;
+        font-size: 30px;
+        transition: 0.3s ease, box-shadow 0.3s ease;
+        background: rgba(255,255,255,0.1);
+        color: #0015fc;
+    }
+
+    input::placeholder {
+        color: #f6f4f4;
+    }
+
+    input:focus, select:focus {
+        transform: scale(1.05);
+        box-shadow: rgba(0, 34, 255, 0.6);
+        background: rgba(255,255,255,0.2);
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 14px 30px;
+        font-size: 16px;
+        border: none;
+        border-radius: 12px;
+        background: #f00000;
+        color: #333;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    button:hover {
+        background: #e45ebe;
+        transform: scale(1.1);
+        box-shadow: 0 0 20px #fff;
+    }
+
+    #message {
+        margin-top: 25px;
+        font-size: 30px;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: 0.8s ease;
+        line-height: 1.5;
+    }
+
+    .fade-in {
+        opacity: 1 !important;
+        transform: translateY(0) !important;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>✨ Personalized Greeting</h2>
+
+    <input type="text" id="username" placeholder="Enter your name">
+    
+    <select id="mood">
+        <option value="">How are you feeling?</option>
+        <option value="happy">😊 Happy</option>
+        <option value="sad">😢 Sad</option>
+        <option value="strength">💪 Strength</option>
+        <option value="hardwork">💻 Hard Work</option>
+        <option value="helping">💚 Helping nature</option>
+    </select>
+
+    <button onclick="generateMessage()">Show Greeting</button>
+
+    <div id="message"></div>
+</div>
+
+<script>
+function generateMessage() {
+    const name = document.getElementById("username").value.trim();
+    const mood = document.getElementById("mood").value;
+    const msgBox = document.getElementById("message");
+    const imgBox = document.getElementById("mood-image");
+    if (!name || !mood) {
+        msgBox.innerHTML = "⚠ Please enter your name and mood!";
+        msgBox.classList.add("fade-in");
+        return;
+    }
+
+    // TIME-BASED GREETING
+    const hour = new Date().getHours();
+    let timeGreeting = hour < 12 ? "Good Morning" : hour < 18 ? "Good Afternoon" : "Good Evening";
+
+    // MOOD RESPONSES
+    const moods = {
+        happy: "Keep smiling! 😊" + '<img src="happt exp-6.1 image.jpg" alt="Happy Image" style="width:200px; display:block; margin:80px auto; height:200px">',
+        sad: "Don't worry... better days are coming 💛" + '<img src="Sad image exp-6.2.jpg" alt="Sad Image" style="width:200px; display:block; margin:80px auto; height:200px">',
+        strength: "Your energy is amazing! 🔥"+'<img src="Strenght image exp-6.3.jpg" alt="Strength Image" style="width:200px; display:block; margin:80px auto; height:200px">',
+        hardwork: "Keep pushing forward! 💻"+'<img src="Hardwork image exp-6.4.jpg" alt="Hardwork Image" style="width:200px; display:block; margin:80px auto; height:200px">',
+        helping: "Your kindness makes the world better! 💚"+'<img src="helping nature  image exp-6.4.jpg" alt="Helping Image" style="width:200px; display:block; margin:80px auto; height:200px">'
+
+    };
+
+    const finalMessage = `${timeGreeting}, <b>${name}</b>!<br>${moods[mood]}`;
+
+    // DISPLAY MESSAGE
+    msgBox.innerHTML = finalMessage;
+    msgBox.classList.add("fade-in");
+}
+</script>
+
+</body>
+</html>

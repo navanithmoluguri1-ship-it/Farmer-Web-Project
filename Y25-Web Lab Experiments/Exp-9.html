@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Indian Travel Explorer – Async API</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* =========================
+   COSMIC + INDIAN AURA
+========================= */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  min-height: 100vh;
+  color: #fff;
+  background: radial-gradient(circle at top, #0b1026, #000);
+  overflow-x: hidden;
+}
+
+/* animated stars */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 200%;
+  height: 200%;
+  background: url("https://i.imgur.com/9aKxH0R.png");
+  opacity: 0.35;
+  animation: starMove 45s linear infinite;
+  z-index: -2;
+}
+
+@keyframes starMove {
+  from { transform: translate(0,0); }
+  to { transform: translate(-600px, -600px); }
+}
+
+/* tricolor glow particles */
+body::after {
+  content: "";
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle, rgba(255,153,51,0.18) 2px, transparent 2px),
+    radial-gradient(circle, rgba(255,255,255,0.18) 2px, transparent 2px),
+    radial-gradient(circle, rgba(19,136,8,0.18) 2px, transparent 2px);
+  background-size: 60px 60px;
+  animation: particles 7s infinite linear;
+  z-index: -1;
+}
+
+@keyframes particles {
+  from { transform: translateY(0); }
+  to { transform: translateY(-60px); }
+}
+
+/* =========================
+   HEADER
+========================= */
+header {
+  text-align: center;
+  padding: 35px 10px;
+  animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+header h1 {
+  font-size: 42px;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg, #ff9933, #ffffff, #138808);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 18px rgba(255,255,255,0.25);
+}
+
+header p {
+  color: #c7d2fe;
+}
+
+/* =========================
+   BUTTON
+========================= */
+button {
+  padding: 12px 28px;
+  border: none;
+  background: linear-gradient(135deg, #ff9933, #138808);
+  color: #000;
+  font-size: 17px;
+  font-weight: 600;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(255,153,51,0.8);
+  transition: 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 30px rgba(19,136,8,0.9);
+}
+
+/* =========================
+   CONTAINER
+========================= */
+.container {
+  width: calc(100% - 60px);
+  margin: 20px auto 40px;
+}
+
+/* =========================
+   LOADING TEXT
+========================= */
+.loading {
+  text-align: center;
+  font-size: 22px;
+  color: #ffcc80;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.3; }
+  50% { opacity: 1; }
+  100% { opacity: 0.3; }
+}
+
+/* =========================
+   CARD GRID
+========================= */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 26px;
+  margin-top: 25px;
+}
+
+/* =========================
+   CARD STYLE
+========================= */
+.card {
+  background: linear-gradient(160deg, rgba(255,255,255,0.12), rgba(255,255,255,0.02));
+  border-radius: 18px;
+  padding: 16px;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.18);
+  box-shadow: 0 0 25px rgba(255,153,51,0.25);
+  opacity: 0;
+  transform: translateY(25px) scale(0.95);
+  animation: cardFade 0.7s forwards;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+@keyframes cardFade {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card:hover {
+  transform: scale(1.06) rotateX(6deg) rotateY(-6deg);
+  box-shadow: 0 0 35px rgba(19,136,8,0.6);
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.card h3 {
+  margin: 12px 0 6px;
+  color: #ffe0b2;
+}
+
+.card p {
+  color: #e5e7eb;
+  font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>✨ Indian Travel Explorer</h1>
+  <p>Discover Incredible India with Async API & Futuristic UI</p>
+  <button onclick="loadPlaces()">Load Indian Destinations</button>
+</header>
+
+<div class="container">
+  <div id="status" class="loading"></div>
+  <div class="cards" id="cards"></div>
+</div>
+
+<script>
+/* =========================
+   INDIAN DESTINATION DATA
+========================= */
+const destinations = [
+  {
+    title: "Taj Mahal, Agra",
+    desc: "Iconic symbol of love, white marble masterpiece and wonder of the world.",
+    image: "https://images.unsplash.com/photo-1524492412937-b28074a5d7da"
+  },
+  {
+    title: "Jaipur, Rajasthan",
+    desc: "The Pink City with royal palaces, forts, and vibrant bazaars.",
+    image: "https://images.unsplash.com/photo-1603262110263-fb0112e7cc33"
+  },
+  {
+    title: "Varanasi Ghats",
+    desc: "Spiritual heart of India with sacred Ganga aarti and ancient culture.",
+    image: "https://images.unsplash.com/photo-1593693397690-362cb9666fc2"
+  },
+  {
+    title: "Kerala Backwaters",
+    desc: "Serene houseboat journeys through palm-lined canals and lakes.",
+    image: "https://images.unsplash.com/photo-1548013146-72479768bada"
+  },
+  {
+    title: "Leh-Ladakh",
+    desc: "High-altitude deserts, monasteries, and breathtaking Himalayan views.",
+    image: "ladhaka  image.avif"
+  },
+  {
+    title: "Goa Beaches",
+    desc: "Golden sands, vibrant nightlife, and Portuguese heritage.",
+    image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e"
+  },
+  {
+    title:"Maldaives Beach",
+    desc:"Relax on crystal-clear beaches with luxury resorts and sunsets.",
+    image:"maldives image 9.jpg"
+  },
+  {
+    title:"Ooty Hill Station",
+    desc:"Experience the serene beauty of the Nilgiri Hills with tea gardens and cool climate.",
+    image:"Ooty image 9.1.avif"
+  },
+  {
+    title:"Kedarnath Temple",
+    desc:"A sacred Hindu temple dedicated to Lord Shiva, located in the Himalayas.",
+    image:"Kedarnath image 9.3.jpg"
+  }
+];
+
+/* =========================
+   ASYNC API SIMULATION
+========================= */
+async function fetchPlaces() {
+  return new Promise(resolve => {
+    setTimeout(() => resolve(destinations), 1200);
+  });
+}
+
+function processPlaces() {
+  return fetchPlaces().then(data => data);
+}
+
+/* =========================
+   DOM UPDATE
+========================= */
+async function loadPlaces() {
+  const status = document.getElementById("status");
+  const cards = document.getElementById("cards");
+
+  status.textContent = "Loading Indian destinations...";
+  cards.innerHTML = "";
+
+  try {
+    const places = await processPlaces();
+    status.textContent = "";
+
+    places.forEach((place, index) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.style.animationDelay = `${index * 0.15}s`;
+
+      card.innerHTML = `
+        <img src="${place.image}" alt="${place.title}">
+        <h3>${place.title}</h3>
+        <p>${place.desc}</p>
+      `;
+
+      cards.appendChild(card);
+    });
+
+  } catch (error) {
+    status.textContent = "Failed to load destinations ❌";
+  }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Gallery</title>
+
+<style>
+    body {
+        background:
+            url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80")
+            no-repeat center center fixed;
+        background-size: cover;
+        margin: 0;
+        font-family: Arial, sans-serif;
+    }
+
+    header {
+        background: rgba(0, 62, 145, 0.8);
+        color: #fff;
+        padding: 1.5rem;
+        text-align: center;
+        font-size: 2rem;
+        font-weight: bold;
+        letter-spacing: 1px;
+        text-shadow: 0 0 10px rgba(0,140,255,0.8);
+    }
+
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+        gap: 25px;
+        padding: 25px;
+    }
+
+    .product {
+        background: #ffffffd9;
+        border-radius: 15px;
+        padding: 15px;
+        text-align: center;
+        box-shadow: 0 8px 20px rgba(0, 102, 255, 0.4);
+        transition: 0.4s ease;
+        background-color: lightgreen;
+    }
+
+    .product:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 30px rgba(0, 102, 255, 0.6);
+    }
+
+    .product img {
+        width: 90%;
+        height: 200px;
+        object-fit: contain;
+        border-radius: 10px;
+        margin-bottom: 10px;
+    }
+
+    .price {
+        font-size: 1.4rem;
+        color: #0051ff;
+        font-weight: bold;
+        margin: 5px 0;
+    }
+
+    .desc {
+        color: #222;
+        font-size: 0.95rem;
+        margin-top: 5px;
+    }
+</style>
+</head>
+
+<body>
+
+<header>Real Product Gallery</header>
+
+<div class="gallery">
+
+    <div class="product">
+        <img src="iqoo Z10R image.webp" alt="IQOO Z10R 5G">
+        <h2>IQOO Z10R 5G (12GB RAM, 256GB)</h2>
+        <p class="price">₹23,759</p>
+        <p class="desc">Dimensity 7400 5G Processor | 750K+ AnTuTu Score</p>
+    </div>
+
+    <div class="product">
+        <img src="Apple Airpods 4.webp" alt="Apple AirPods 4">
+        <h2>Apple AirPods 4</h2>
+        <p class="price">₹11,999</p>
+        <p class="desc">Upgraded audio and powerful wireless chipset.</p>
+    </div>
+
+    <div class="product">
+        <img src="Rolex watch image.jpg" alt="Rolex Watch">
+        <h2>Rolex Premium Watch</h2>
+        <p class="price">₹1.5 Cr</p>
+        <p class="desc">Luxury dive watch with luminous hour markers.</p>
+    </div>
+
+    <div class="product">
+        <img src="dell laptopgaming image.jpg" alt="Dell Laptop">
+        <h2>Dell G15 5530 Gaming</h2>
+        <p class="price">₹75,990</p>
+        <p class="desc">i5 13th Gen, RTX 3050, 16GB RAM, 1TB SSD</p>
+    </div>
+
+    <div class="product">
+        <img src="sony bravia tv image.jpg" alt="Sony Bravia TV">
+        <h2>Sony Bravia 32-inch</h2>
+        <p class="price">₹19,990</p>
+        <p class="desc">HD Ready LED Smart TV with Android OS</p>
+    </div>
+
+    <div class="product">
+        <img src="Exp-2.6 Cricket bat.webp" alt="Cricket Bat">
+        <h2>SS Dhoni English Willow Bat</h2>
+        <p class="price">₹56,449</p>
+        <p class="desc">Premium Grade 1 Willow | Dhoni Edition</p>
+    </div>
+
+</div>
+
+</body>
+</html>

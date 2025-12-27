@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Portfolio</title>
+    <style>
+    
+        body {
+          border:8px solid;border-image:linear-gradient(red,yellow,lime,cyan,blue,magenta,red) 1;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: rgb(24, 222, 193);
+            color: #333;
+        }
+
+        
+        header {
+            background-color: #005f99;
+            color: white;
+            text-align: center;
+            padding: 0.2rem 0.2rem;
+        }
+
+        header h1 {
+            font-size: 30px;
+            margin-bottom: 0.5rem;
+        }
+
+        .tagline {
+            font-size: 1.0rem;
+            font-style: italic;
+        }
+
+    
+        .container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            padding: 2rem;
+        }
+
+        
+        .intro {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1rem;
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .profile-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .bio h2 {
+            color: #005f99;
+        }
+
+        .bio p {
+            line-height: 1.6;
+        }
+
+        
+        .skills {
+            background: #e6f3ff;
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        .skills ul {
+            list-style-type: square;
+            margin-left: 2rem;
+        }
+
+        .skills li {
+            margin-bottom: 0.5rem;
+             
+        }
+        .social {
+            text-align: center;
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+        .social h2 {
+            color: #005f99;
+        }
+        .links a {
+            margin: 0 10px;
+            text-decoration: none;
+            color: #005f99;
+            font-weight: bold;
+        }
+        .links a:hover {
+            color: #ff6600;
+        }
+        footer {
+            text-align: center;
+            background-color: #005f99;
+            color: white;
+            padding: 1rem;
+            font-size: 0.9rem;
+        }
+        @media (min-width: 768px) {
+            .container {
+                grid-template-columns: 2fr 1fr;
+            }
+            .intro {
+                flex-direction: row;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .intro {
+                flex-direction: column;
+                text-align: center;
+            }
+            .profile-img {
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>M.Navanith</h1>
+        <p class="tagline">Aspiring Web Developer | Designer | Creator</p>
+    </header>
+
+    <main class="container">
+        <section class="intro">
+            <img src="captain america image.jpeg" alt="Navanith" class="profile-img">
+            <div class="bio">
+                <h2>About Me</h2>
+                <p>Hello! I'm Navanith, a passionate web developer focused on creating responsive and user-friendly websites. 
+                I enjoy solving problems through clean design and efficient code. 
+                I love learning new technologies and continuously improving my craft.</p>
+            </div>
+        </section>
+
+        <section class="skills">
+            <h2>My Skills</h2>
+            <ul>
+                <li>HTML & CSS</li>
+                <li>JavaScript (Basic)</li>
+                <li>Responsive Web Design</li>
+                <li>Git & GitHub</li>
+            </ul>
+        </section>
+
+        <section class="social">
+            <h2>Connect with Me</h2>
+            <div class="links">
+                <a href="https://www.instagram.com" target="_blank">Instagram</a>
+                <a href="https://www.linkedin.com" target="_blank">LinkedIn</a>
+                <a href="https://telegram.org" target="_blank">Telegram</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 Navanith | All Rights Reserved</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Paradise - Explore & Buy</title>
+
+<!-- BOOTSTRAP CDN -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- GOOGLE FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Roboto', sans-serif;
+        background: url('https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1950&q=80') no-repeat center center fixed;
+        background-size: cover;
+        color: #333;
+    }
+
+    .overlay {
+        background: rgba(255, 255, 255, 0.9);
+        min-height: 100vh;
+        padding-bottom: 50px;
+    }
+
+    .header {
+        background: linear-gradient(#ff6b81, #f9d423, #00c9ff, #845ec2);
+        color: #333;
+        text-align: center;
+        padding: 40px 20px;
+        border-radius: 0 0 25px 25px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        margin-bottom: 30px;
+    }
+
+    .header h1 {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 2.8em;
+    }
+
+    .header p {
+        font-size: 1.2em;
+        font-style: italic;
+        margin-top: 10px;
+    }
+
+    /* 🌈 LIGER MULTICOLOR GRADIENT BORDER */
+    .book-card {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        background: #fff7f9;
+        max-width: 260px;
+        margin: auto;
+        padding: 3px; /* space for gradient border */
+
+        background: linear-gradient(135deg,
+            #ff6b81,
+            #f9d423,
+            #00c9ff,
+            #845ec2
+        ); /* LIGER COLORS */
+
+        transition: 0.3s ease;
+    }
+
+    .book-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 0 20px rgba(255, 0, 128, 0.4);
+    }
+
+    /* Inner white box */
+    .book-card .card {
+        background: #fff7f9;
+        border-radius: 17px;
+        padding: 10px;
+        height: 100%;
+    }
+
+    .card-title {
+        font-weight: 700;
+        font-family: 'Montserrat', sans-serif;
+        color: #ff6b81;
+        font-size: 1.2em;
+        margin-bottom: 0.5rem;
+    }
+
+    .card-text {
+        color: #555;
+        font-size: 0.95em;
+        margin-bottom: 0.5rem;
+    }
+
+    .price {
+        font-weight: bold;
+        color: #ff4757;
+        font-size: 1em;
+        margin-bottom: 1rem;
+    }
+
+    button {
+        background: #ff6b81;
+        border: none;
+        color: white;
+        font-weight: 600;
+        width: 100%;
+        padding: 8px 0;
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #ff4757;
+        transform: scale(1.05);
+        box-shadow: 0 0 10px rgba(255, 71, 87, 0.5);
+    }
+
+    .row {
+        justify-content: center;
+    }
+
+    @media (max-width: 768px) {
+        .card-img-top {
+            height: 220px !important;
+        }
+    }
+
+</style>
+</head>
+<body>
+
+<div class="overlay">
+    <div class="header">
+        <h1>📚 Book Paradise</h1>
+        <p>Find your next adventure, one page at a time</p>
+    </div>
+
+    <div class="container">
+        <div class="row" id="bookList"></div>
+    </div>
+</div>
+
+<!-- BOOTSTRAP JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+const books = [
+    { title: "Dune", author: "Frank Herbert", price: "₹599", img: "https://covers.openlibrary.org/b/id/8101236-L.jpg" },
+    { title: "Sapiens", author: "Yuval Noah Harari", price: "₹699", img: "https://covers.openlibrary.org/b/id/8165261-L.jpg" },
+    { title: "Educated", author: "Tara Westover", price: "₹499", img: "https://covers.openlibrary.org/b/id/10529258-L.jpg" },
+    { title: "Becoming", author: "Michelle Obama", price: "₹650", img: "https://covers.openlibrary.org/b/id/10604287-L.jpg" },
+    { title: "The Silent Patient", author: "Alex Michaelides", price: "₹450", img: "https://covers.openlibrary.org/b/id/10574254-L.jpg" },
+    { title: "Project Hail Mary", author: "Andy Weir", price: "₹599", img: "https://covers.openlibrary.org/b/id/10568237-L.jpg" },
+    { title: "Normal People", author: "Sally Rooney", price: "₹399", img: "https://covers.openlibrary.org/b/id/10579761-L.jpg" },
+    { title: "Circe", author: "Madeline Miller", price: "₹550", img: "https://covers.openlibrary.org/b/id/10564892-L.jpg" }
+];
+
+function displayBooks() {
+    const container = document.getElementById("bookList");
+    container.innerHTML = "";
+
+    books.forEach(book => {
+        container.innerHTML += `
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4 d-flex justify-content-center">
+                <div class="book-card">
+                    <div class="card p-2 h-100">
+                        <img src="${book.img}" class="card-img-top" style="height:280px; object-fit:cover;">
+                        <div class="card-body text-center">
+                            <h5 class="card-title">${book.title}</h5>
+                            <p class="card-text">by ${book.author}</p>
+                            <p class="price">${book.price}</p>
+                            <button class="btn">Buy Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+}
+
+displayBooks();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Transition & Animation</title>
+<style>
+#box {
+width: 70px;
+height: 70px;
+background: tomato;
+border-radius: 10px;
+position: relative;
+margin-top: 30px;
+/* Transition movement */
+transition: transform 5s linear;
+}
+/* Animation movement */
+@keyframes moveRight {
+0% { transform: translateX(0); }
+100% { transform: translateX(400px); }
+}
+.run-animation {
+animation: moveRight 5s linear forwards;
+}
+button {
+padding: 10px 20px;
+background: #0066cc;
+color: white;
+border: none;
+border-radius: 6px;
+margin-top: 20px;
+cursor: pointer;
+}
+</style>
+</head>
+<body>
+<h2>Move Object Left to Right in 5 Seconds</h2>
+<divid="box"></div>
+<button onclick="moveTransition()">Move Using Transition</button>
+<button onclick="moveAnimation()">Move Using Animation</button>
+<script>
+function moveTransition() {
+document.getElementById("box").style.transform = "translateX(400px)";
+}
+function moveAnimation() {
+const box = document.getElementById("box");
+box.classList.remove("run-animation");
+void box.offsetWidth; // restart animation
+box.classList.add("run-animation");
+}
+</script>
+</body>
+</html>

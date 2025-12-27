@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Website with Navigation & Footer</title>
+
+<style>
+/* Reset */
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height:1.6;
+  background:#f4f4f4;
+  color:#333;
+}
+
+/* Navigation */
+nav {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#2a9df4;
+  padding:15px 40px;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+nav .logo {
+  color:#fff;
+  font-size:1.8em;
+  font-weight:bold;
+}
+
+nav ul {
+  display:flex;
+  list-style:none;
+  gap:25px;
+}
+
+nav ul li a {
+  color:#fff;
+  text-decoration:none;
+  padding:8px 15px;
+  border-radius:5px;
+  font-weight:600;
+}
+
+nav ul li a:hover {
+  background:rgba(255,255,255,0.2);
+}
+
+/* Hero Section */
+.hero {
+  background:url('background image exp5.jpg') center/cover no-repeat;
+  height:60vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:#fff;
+  text-shadow:2px 2px 8px rgba(0,0,0,0.7);
+}
+
+.hero h1 {
+  font-size:3em;
+  margin-bottom:15px;
+}
+
+.hero p {
+  font-size:1.3em;
+}
+
+/* Sections */
+section {
+  padding:60px 40px;
+}
+
+section h2 {
+  text-align:center;
+  font-size:2em;
+  margin-bottom:20px;
+  color:#2a9df4;
+}
+
+section p {
+  text-align:center;
+  max-width:900px;
+  margin:0 auto 40px;
+}
+
+/* Grid */
+.website-types {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+  gap:25px;
+  max-width:1200px;
+  margin:auto;
+}
+
+.type-box {
+  background:pink;
+  padding:20px;
+  border-radius:15px;
+  box-shadow:0 6px 15px rgba(0,0,0,0.1);
+}
+
+.type-box h3 {
+  color:#2a9df4;
+  margin-bottom:10px;
+}
+
+.type-box a {
+  display:block;
+  text-decoration:none;
+  color:#333;
+  margin:5px 0;
+}
+
+.type-box a:hover {
+  color:#2a9df4;
+  transform:translateX(5px);
+  transition:.3s;
+}
+
+/* ✅ Contact Image Center */
+.contact-img {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin:30px 0;
+}
+
+.contact-img img {
+  width:50%;
+  max-width:600px;
+  border-radius:15px;
+  height:auto;
+}
+
+/* Footer */
+footer {
+  background:#2a9df4;
+  color:#fff;
+  padding:50px 40px;
+}
+
+.footer-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+  gap:30px;
+  max-width:1200px;
+  margin:auto;
+}
+
+footer h3 {
+  color:#ffeb3b;
+  margin-bottom:15px;
+}
+
+footer a {
+  display:block;
+  color:#fff;
+  text-decoration:none;
+  margin:5px 0;
+}
+
+footer a:hover {
+  color:#cddc39;
+  transform:translateX(5px);
+  transition:.3s;
+}
+
+/* Responsive */
+@media(max-width:768px){
+  nav {
+    flex-direction:column;
+  }
+
+  nav ul {
+    flex-direction:column;
+    margin-top:10px;
+  }
+
+  .contact-img img {
+    width:90%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navigation -->
+<nav>
+  <div class="logo">MyBusiness</div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#types">Website Types</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<section id="home" class="hero">
+  <h1>Business Solutions Online</h1>
+  <p>Professional, Modern & Responsive Web Presence</p>
+</section>
+
+<!-- Website Types -->
+<section id="types">
+  <h2>Unique Website Types</h2>
+  <p>Explore different types of websites with real-world examples.</p>
+
+  <div class="website-types">
+    <div class="type-box">
+      <h3>Corporate</h3>
+      <img src="Business image exp5.1.jpg" style="width:100%;border-radius:10px;">
+      <a href="#">Apple</a>
+      <a href="#">Microsoft</a>
+    </div>
+
+    <div class="type-box">
+      <h3>E-Commerce</h3>
+      <img src="E-Commerce image exp5.2.jpg" style="width:100%;border-radius:10px;">
+      <a href="#">Amazon</a>
+      <a href="#">Flipkart</a>
+    </div>
+
+    <div class="type-box">
+    <h3>Portfolio</h3>
+            <img src="Portfolio image exp5.3.webp" style="width:100%; border-radius:10px;">
+            <a href="https://www.behance.net" target="_blank">Behance</a>
+            <a href="https://www.dribbble.com" target="_blank">Dribbble</a>
+        </div>
+        <div class="type-box">
+            <h3>Blog / Personal</h3>
+            <img src="BlogPersonal  images exp5.87.jpeg" alt="Blog Example" style="width:100%; border-radius:10px;">
+            <a href="https://medium.com" target="_blank">Medium</a>
+            <a href="https://wordpress.com" target="_blank">WordPress Blogs</a>
+        </div>
+        <div class="type-box">
+            <h3>Educational</h3>
+            <img src="Educational image exp5.4.jpg" alt="Educational Example" style="width:100%; border-radius:10px;">
+            <a href="https://www.coursera.org" target="_blank">Coursera</a>
+            <a href="https://www.khanacademy.org" target="_blank">Khan Academy</a>
+        </div>
+        <div class="type-box">
+            <h3>Social Media</h3>
+            <img src="Social Media exp5.5images.jpeg" alt="Social Media " style="width:100%; border-radius:10px;">
+            <a href="https://www.facebook.com" target="_blank">Facebook</a>
+            <a href="https://www.instagram.com" target="_blank">Instagram</a>
+  </div>
+</section>
+
+<!-- ✅ Contact Section -->
+<section id="contact">
+  <h2>Contact Us</h2>
+
+  <div class="contact-img">
+    <img src="Exp5contactus background image.webp" alt="Contact Us">
+  </div>
+
+  <p>Reach out for consultations, projects, or partnerships.</p>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h3>Address</h3>
+      <p>India, Andhra Pradesh, Vijayawada</p>
+      <p>PIN: 521121</p>
+    </div>
+
+    <div>
+      <h3>Quick Links</h3>
+      <a href="#home">Home</a>
+      <a href="#types">Website Types</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <div>
+      <h3>Follow Us</h3>
+      <a href="https://www.instagram.com">Instagram</a>
+      <a href="https://www.facebook.com">Facebook</a>
+      <a href="https://www.twitter.com">Twitter</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
